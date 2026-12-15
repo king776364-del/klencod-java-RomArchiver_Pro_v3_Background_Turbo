@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0D1117"
+    android:layoutDirection="rtl"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="12dp">
+
+            <ImageView
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:src="@mipmap/ic_launcher"
+                android:contentDescription="@string/app_name" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="ضاغط الرومات الاحترافي (7z / XZ)"
+                android:textColor="#FFFFFF"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="10dp">
+
+            <Button
+                android:id="@+id/btnPickFile"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:backgroundTint="#1F6FEB"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:text="اختيار ملف روم" />
+
+            <Button
+                android:id="@+id/btnPickFolder"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:backgroundTint="#8957E5"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:text="اختيار مجلد روم كامل" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSelectionInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#161B22"
+            android:padding="12dp"
+            android:text="لم يتم تحديد ملف أو مجلد روم بعد"
+            android:textColor="#58A6FF"
+            android:textSize="13sp"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="اختر صيغة الضغط والأرشفة:"
+            android:textColor="#C9D1D9"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/spinnerFormat"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:background="#21262D"
+            android:layout_marginBottom="10dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="سرعة الضغط وقوة تقليص الحجم:"
+            android:textColor="#C9D1D9"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/spinnerMode"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:background="#21262D"
+            android:layout_marginBottom="10dp" />
+
+        <CheckBox
+            android:id="@+id/cbConvertSparse"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="إزالة الفراغات من صور الروم (Raw إلى Sparse) لأقل حجم ممكن"
+            android:textColor="#E6EDF3"
+            android:checked="true" />
+
+        <CheckBox
+            android:id="@+id/cbSkipUserdata"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="تخطي الأقسام الضخمة غير الضرورية (userdata / cache / sdc)"
+            android:textColor="#E6EDF3"
+            android:checked="true"
+            android:layout_marginBottom="10dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="مجلد حفظ الأرشيف النهائي:"
+            android:textColor="#C9D1D9"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etOutputDir"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:inputType="text"
+            android:layout_marginBottom="14dp" />
+
+        <Button
+            android:id="@+id/btnStartArchive"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:backgroundTint="#238636"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:text="بدء الضغط السريع وتقليص الحجم"
+            android:layout_marginBottom="12dp" />
+
+        <!-- بطاقة شريط التقدم والوقت الذي مشى والوقت المتبقي -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#161B22"
+            android:padding="12dp"
+            android:layout_marginBottom="10dp">
+
+            <TextView
+                android:id="@+id/tvProgressPercent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="نسبة الإنجاز: 0%"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="14dp"
+                android:max="1000"
+                android:progress="0"
+                android:progressTint="#00E676"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tvElapsedRemaining"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="الوقت الذي مشى: 0 ثانية  |  الوقت المتبقي: --"
+                android:textColor="#FFD54F"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/tvSpeedInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="سرعة المعالجة الحالية: في انتظار البدء"
+                android:textColor="#79C0FF"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="الحالة: جاهز للعمل"
+            android:textColor="#58A6FF"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvSizeStats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#161B22"
+            android:padding="10dp"
+            android:text="ملخص الحجم الأصلي والحجم بعد التقليص سيظهر هنا"
+            android:textColor="#E6EDF3"
+            android:textSize="13sp"
+            android:layout_marginBottom="10dp" />
+
+        <TextView
+            android:id="@+id/tvLog"
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:background="#090C10"
+            android:padding="10dp"
+            android:textColor="#7EE787"
+            android:textSize="12sp"
+            android:scrollbars="vertical"
+            android:textIsSelectable="true" />
+
+    </LinearLayout>
+</ScrollView>
